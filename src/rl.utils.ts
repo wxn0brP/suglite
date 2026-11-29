@@ -2,6 +2,7 @@ import { spawn, SpawnOptions } from "child_process";
 import { appendFileSync, existsSync, readFileSync, writeFileSync } from "fs";
 import { COLORS, log, logAdv, LogConfig } from "./logger";
 import { customCommandsProcess } from "./rl";
+import { processes } from "./process";
 
 export function runCustomCommand(
 	command: string,
@@ -12,9 +13,16 @@ export function runCustomCommand(
 	const cmdTrim = command.trim();
 	log(COLORS.blue, `Running command: ${command}`);
 
+	const proc = processes[index || 0];
+
 	const opts: SpawnOptions = {
 		shell: true,
 		cwd,
+		env: {
+			...process.env,
+			...proc.config.env,
+			SUGLITE_BUILD_ID: String(proc.buildId),
+		},
 	};
 	if (!prettyLog) opts.stdio = "inherit";
 

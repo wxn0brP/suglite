@@ -13,7 +13,7 @@ export class SugliteProcess {
 	snooze: number;
 	index: number;
 
-	constructor(private config: SugliteConfig) {
+	constructor(public config: SugliteConfig) {
 		this.snooze = config.snooze ?? 0;
 		startWatcher(config, this);
 	}

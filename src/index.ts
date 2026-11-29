@@ -17,6 +17,7 @@ if (argv.run !== undefined) {
 		shell: true,
 		env: {
 			...process.env,
+			...config.env,
 			SUGLITE_BUILD_ID: "1",
 		},
 	});
