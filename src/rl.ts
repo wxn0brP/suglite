@@ -1,18 +1,12 @@
 import { ChildProcess } from "child_process";
-import { existsSync, writeFileSync } from "fs";
 import Readline from "readline";
 import { configs, mainConfig } from "./config";
-import { HISTORY_FILE } from "./const";
 import { COLORS, log } from "./logger";
 import { multi } from "./multi";
 import { exitEvent, killHard, processes } from "./process";
 import { appendHistory, runCustomCommand, uniqueHistory } from "./rl.utils";
 
 export const customCommandsProcess = new Map<string, ChildProcess>();
-
-if (mainConfig.history && mainConfig.history > 0) {
-	if (!existsSync(HISTORY_FILE)) writeFileSync(HISTORY_FILE, "");
-}
 
 const rlOpts: Readline.ReadLineOptions = {
 	input: process.stdin,

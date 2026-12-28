@@ -1,5 +1,6 @@
 import { spawn, SpawnOptions } from "child_process";
 import { appendFileSync, existsSync, readFileSync, writeFileSync } from "fs";
+import { historyFileAllowed } from "./config";
 import { COLORS, log, logAdv, LogConfig } from "./logger";
 import { customCommandsProcess } from "./rl";
 import { processes } from "./process";
@@ -76,14 +77,17 @@ function readHistory() {
 }
 
 export function appendHistory(input: string) {
+	if (!historyFileAllowed) return;
 	appendFileSync(".suglite_history", input + "\n");
 }
 
 export function uniqueHistory(history?: string[]) {
+	if (!historyFileAllowed) return [];
 	if (!history) history = readHistory();
 	history = [
 		...new Set(history),
 	];
-	writeFileSync(".suglite_history", history.join("\n"));
+	if (history.length > 0 || existsSync(".suglite_history"))
+		writeFileSync(".suglite_history", history.join("\n"));
 	return history;
 }

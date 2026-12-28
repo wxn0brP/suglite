@@ -38,6 +38,12 @@ Use a predefined configuration: (e.g. for python)
 suglite -p py
 ```
 
+Run a file with bun and watch only that file:
+
+```sh
+suglite -b server.ts
+```
+
 ## Restart Counter & Build ID
 
 Every restart increments a counter,

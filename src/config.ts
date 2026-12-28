@@ -6,6 +6,7 @@ import {
 	writeFileSync,
 } from "fs";
 import { homedir } from "os";
+import { relative, resolve } from "path";
 import yargs from "yargs";
 import { hideBin } from "yargs/helpers";
 import {
@@ -120,6 +121,12 @@ export const argv = await yargs(hideBin(rawArgs))
 		description: "Use predefined config",
 	})
 
+	.option("bun", {
+		alias: "b",
+		type: "string",
+		description: "Run a file with bun and watch it",
+	})
+
 	.option("run", {
 		type: "string",
 		description: "Run command once and exit",
@@ -148,6 +155,7 @@ export const argv = await yargs(hideBin(rawArgs))
 	.group(
 		[
 			"p",
+			"bun",
 			"run",
 			"file",
 			"igc",
@@ -354,6 +362,15 @@ if (argv.snooze) mainConfig.snooze = argv.snooze;
 if (argv.trustedShells)
 	mainConfig.trustedShells = argv.trustedShells as string[];
 if (argv.server) mainConfig.server = argv.server;
+
+if (argv.bun) {
+	mainConfig.cmd = "bun " + argv.bun;
+	mainConfig.watch = [
+		relative(mainConfig.cwd, resolve(mainConfig.cwd, argv.bun)),
+	];
+}
+
+export const historyFileAllowed = !argv.bun || existsSync(HISTORY_FILE);
 
 // @ts-ignore
 if (typeof mainConfig.watch === "string")
